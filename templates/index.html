@@ -33,39 +33,6 @@
     border-color: #00f2fe;
   }
 }
-@keyframes sombraViva {
-  0% {
-    box-shadow: 0 0 18px rgba(0, 242, 254, 0.35), 0 0 36px rgba(40, 120, 255, 0.25);
-    border-color: #00f2fe;
-  }
-  50% {
-    box-shadow: 0 0 28px rgba(157, 78, 191, 0.55), 0 0 52px rgba(0, 242, 254, 0.35);
-    border-color: #c77dff;
-  }
-  100% {
-    box-shadow: 0 0 18px rgba(0, 242, 254, 0.35), 0 0 36px rgba(40, 120, 255, 0.25);
-    border-color: #00f2fe;
-  }
-}
-
-@keyframes flasheoTitulo {
-  0%, 100% {
-    filter: brightness(1) drop-shadow(0 0 10px rgba(0, 242, 254, 0.55));
-    transform: scale(1);
-  }
-  25% {
-    filter: brightness(1.35) drop-shadow(0 0 22px rgba(255, 77, 166, 0.85));
-    transform: scale(1.02);
-  }
-  50% {
-    filter: brightness(1.45) drop-shadow(0 0 26px rgba(255, 214, 10, 0.9));
-    transform: scale(1.03);
-  }
-  75% {
-    filter: brightness(1.35) drop-shadow(0 0 22px rgba(0, 242, 254, 0.9));
-    transform: scale(1.02);
-  }
-}
 
 body{
   margin:0;
@@ -90,7 +57,6 @@ header h1{
   -webkit-text-fill-color: transparent;
   font-size: 2.15rem;
   font-weight: 900;
-  animation: flasheoTitulo 2.6s infinite ease-in-out;
 }
 header p{color:var(--gris); margin: 6px 0;}
 nav#menu{
@@ -151,7 +117,6 @@ body:has(nav#menu:not(.hidden)) footer{
 nav#menu.hidden{
   display:none !important;
 }
-
 button{
   border:1px solid rgba(0, 242, 254, 0.45);
   border-radius:10px;
@@ -309,9 +274,6 @@ footer{
   margin:5px 0;
 }
 .nexus-play .np-option:hover{background:#28517e;color:white}
-.nexus-
-color:white;
-}
 .nexus-play .np-hidden{display:none!important}
 .nexus-play .np-stat{
   display:inline-block;
@@ -337,6 +299,19 @@ color:white;
   height:100%;
   width:100%;
   background:linear-gradient(90deg, #00f2fe, #9d4edd);
+}
+
+.modulo-btn{
+  display:block;
+  width:100%;
+  text-align:left;
+  margin:8px 0;
+  background:var(--panel2);
+  border:1px solid var(--borde);
+}
+.modulo-btn:hover{
+  background:#24466d;
+  color:white;
 }
 
 @media(max-width:768px){
@@ -379,10 +354,12 @@ color:white;
   <button onclick="salir()">&#128682;<br>Salir</button>
 </nav>
 <main>
-
-<section id="acceso" class="page active">
+  <section id="acceso" class="page active">
   <div class="card" style="max-width:480px;margin:20px auto">
     <h2 style="text-align:center">Bienvenido a EduNexus</h2>
+    <p style="text-align:center;color:var(--gris);font-size:14px;line-height:1.5;">
+      Plataforma educativa de apoyo para repasar Matem&aacute;ticas y Lengua y Comunicaci&oacute;n por semestres, m&oacute;dulos y subtemas, practicar con gu&iacute;as, jugar y ganar XP, presentar ex&aacute;menes y consultar tu avance.
+    </p>
     <div id="registroVista">
       <button type="button" class="btn-regresar" onclick="mostrarLogin()" aria-label="Regresar al inicio de sesi&oacute;n">&larr; Regresar</button>
       <h3>Crear una cuenta</h3>
@@ -441,7 +418,11 @@ color:white;
 
 <section id="inicio" class="page">
   <div class="card">
+    <button type="button" class="btn-regresar" onclick="mostrar('acceso')">&larr; Regresar</button>
     <h2 id="bienvenida">&iexcl;Bienvenido!</h2>
+    <p style="text-align:center; color:var(--gris); font-size:14px; line-height:1.5; margin:8px 0 16px 0;">
+      &iexcl;Bienvenido! EduNexus te va a ayudar a estudiar y repasar Matem&aacute;ticas y Lengua y Comunicaci&oacute;n con pr&aacute;cticas guiadas por semestres, m&oacute;dulos y subtemas, jugar y ganar XP en NEXUS PLAY, presentar ex&aacute;menes para obtener tu constancia, consultar los r&eacute;cords de otros usuarios, guardar tus apuntes, revisar el seguimiento autom&aacute;tico de tus actividades y personalizar tu perfil.
+    </p>
     <p id="saludo">Comienza a aprender y acumular puntos.</p>
     <div class="stats">
       <div class="stat">Puntos<strong id="puntos">0</strong></div>
@@ -456,42 +437,45 @@ color:white;
     </div>
   </div>
 </section>
+
 <section id="materias" class="page">
-  <h2>Materias</h2>
+  <button type="button" class="btn-regresar" onclick="mostrar('inicio')">&larr; Regresar</button>
+  <h2>Materias y M&oacute;dulos</h2>
+  <p style="color:var(--gris);">Selecciona un m&oacute;dulo para entrar y ver el tema correspondiente a ese semestre.</p>
   <div class="grid">
     <div class="card">
       <h3>Matem&aacute;ticas</h3>
-      <p>Estudia n&uacute;meros, operaciones, fracciones, porcentajes, &aacute;lgebra, ecuaciones y geometr&iacute;a.</p>
-      <h4>Temas principales</h4>
-      <ul>
-        <li>Aritm&eacute;tica y operaciones b&aacute;sicas</li>
-        <li>Fracciones, decimales y porcentajes</li>
-        <li>&Aacute;lgebra y ecuaciones</li>
-        <li>Geometr&iacute;a y funciones</li>
-      </ul>
-      <button onclick="mostrar('practicas');filtrarPractica('Mate')">Ver pr&aacute;cticas de Matem&aacute;ticas</button>
-      <button onclick="mostrar('examen')">Ir a ex&aacute;menes</button>
+      <p>Haz clic en cada m&oacute;dulo para entrar a su tema por semestre:</p>
+      <button type="button" class="modulo-btn" onclick="abrirModulo('Mate','1.er Semestre','Módulo 1')"><strong>M&oacute;dulo 1 (1.er Semestre):</strong> Pensamiento aritm&eacute;tico &rarr;</button>
+      <button type="button" class="modulo-btn" onclick="abrirModulo('Mate','2.do Semestre','Módulo 2')"><strong>M&oacute;dulo 2 (2.do Semestre):</strong> Introducci&oacute;n al &aacute;lgebra &rarr;</button>
+      <button type="button" class="modulo-btn" onclick="abrirModulo('Mate','3.er Semestre','Módulo 3')"><strong>M&oacute;dulo 3 (3.er Semestre):</strong> Geometr&iacute;a plana y &aacute;ngulos &rarr;</button>
+      <button type="button" class="modulo-btn" onclick="abrirModulo('Mate','4.to Semestre','Módulo 4')"><strong>M&oacute;dulo 4 (4.to Semestre):</strong> Trigonometr&iacute;a y geometr&iacute;a anal&iacute;tica &rarr;</button>
+      <button type="button" class="modulo-btn" onclick="abrirModulo('Mate','5.to Semestre','Módulo 5')"><strong>M&oacute;dulo 5 (5.to Semestre):</strong> C&aacute;lculo diferencial &rarr;</button>
+      <button type="button" class="modulo-btn" onclick="abrirModulo('Mate','6.to Semestre','Módulo 6')"><strong>M&oacute;dulo 6 (6.to Semestre):</strong> Estad&iacute;stica y probabilidad &rarr;</button>
+      <div style="margin-top:12px;">
+        <button onclick="mostrar('practicas');filtrarPractica('Mate')">Ver todas las pr&aacute;cticas de Matem&aacute;ticas</button>
+        <button onclick="mostrar('examen')">Ir a ex&aacute;menes</button>
+      </div>
     </div>
     <div class="card">
       <h3>Lengua y Comunicaci&oacute;n</h3>
-      <p>Desarrolla la comprensi&oacute;n lectora, la escritura y la comunicaci&oacute;n oral y escrita.</p>
-      <h4>Temas principales</h4>
-      <ul>
-        <li>Comprensi&oacute;n lectora</li>
-        <li>Producci&oacute;n de textos</li>
-        <li>Gram&aacute;tica y ortograf&iacute;a</li>
-        <li>Tipos de textos y argumentaci&oacute;n</li>
-      </ul>
-      <button onclick="mostrar('practicas');filtrarPractica('Lengua')">Ver pr&aacute;cticas de Lengua</button>
-      <button onclick="mostrar('examen')">Ir a ex&aacute;menes</button>
+      <p>Haz clic en cada m&oacute;dulo para entrar a su tema por semestre:</p>
+      <button type="button" class="modulo-btn" onclick="abrirModulo('Lengua','1.er Semestre','Módulo 1')"><strong>M&oacute;dulo 1 (1.er Semestre):</strong> Leer y escribir para pensarnos &rarr;</button>
+      <button type="button" class="modulo-btn" onclick="abrirModulo('Lengua','2.do Semestre','Módulo 2')"><strong>M&oacute;dulo 2 (2.do Semestre):</strong> Libertad para imaginar y comunicar &rarr;</button>
+      <button type="button" class="modulo-btn" onclick="abrirModulo('Lengua','3.er Semestre','Módulo 3')"><strong>M&oacute;dulo 3 (3.er Semestre):</strong> Descubrir culturas y palabras &rarr;</button>
+      <div style="margin-top:12px;">
+        <button onclick="mostrar('practicas');filtrarPractica('Lengua')">Ver todas las pr&aacute;cticas de Lengua</button>
+        <button onclick="mostrar('examen')">Ir a ex&aacute;menes</button>
+      </div>
     </div>
   </div>
+  <div id="detalleModulo" class="card hidden" style="border-left:4px solid var(--celeste);"></div>
 </section>
-
 <section id="practicas" class="page">
+  <button type="button" class="btn-regresar" onclick="mostrar('materias')">&larr; Regresar</button>
   <h2>&#128214; Pr&aacute;cticas y Gu&iacute;a de Estudio</h2>
   <div class="card">
-    <p>Aqu&iacute; encontrar&aacute;s las explicaciones detalladas de todos los temas que vienen en los ex&aacute;menes de Matem&aacute;ticas y Lengua y Comunicaci&oacute;n.</p>
+    <p>Aqu&iacute; encontrar&aacute;s los temas divididos por semestre, m&oacute;dulo y subtema para Matem&aacute;ticas y Lengua y Comunicaci&oacute;n.</p>
     <div style="margin: 15px 0; display:flex; gap:10px; flex-wrap:wrap;">
       <button onclick="filtrarPractica('todas')">Ver Todos</button>
       <button onclick="filtrarPractica('Mate')">Matem&aacute;ticas</button>
@@ -502,12 +486,14 @@ color:white;
 </section>
 
 <section id="juegos" class="page">
+  <button type="button" class="btn-regresar" onclick="mostrar('inicio')">&larr; Regresar</button>
   <div class="nexus-play">
     <h2>&#127918; NEXUS PLAY</h2>
     <p>Avanza paso a paso sin tener que deslizar hacia abajo.</p>
 
     <div id="home">
       <div id="pasoJugador" class="np-panel">
+        <button type="button" class="btn-regresar" onclick="mostrar('inicio')">&larr; Regresar</button>
         <h3>Paso 1 de 3: Tu perfil de jugador</h3>
         <h2 id="homeAvatar">&#128105;&#127995;&#8205;&#127891;</h2>
         <p id="homeName">Jugador</p>
@@ -526,21 +512,21 @@ color:white;
       </div>
 
       <div id="subjects" class="np-panel np-hidden">
-        <button type="button" class="btn-regresar" onclick="volverPasoJugador()">&larr; Anterior</button>
+        <button type="button" class="btn-regresar" onclick="volverPasoJugador()">&larr; Regresar</button>
         <h3>Paso 2 de 3: Selecciona una materia</h3>
         <button type="button" onclick="selectSubject('mate')">Matem&aacute;ticas</button>
-        <button type="button" onclick="selectSubject('lengua')">Lengua y Comunicaci&oacute;n</button>
+        <button type="button" class="np-option" onclick="selectSubject('lengua')">Lengua y Comunicaci&oacute;n</button>
       </div>
 
       <div id="modes" class="np-panel np-hidden">
-        <button type="button" class="btn-regresar" onclick="volverPasoMateria()">&larr; Anterior</button>
+        <button type="button" class="btn-regresar" onclick="volverPasoMateria()">&larr; Regresar</button>
         <h3>Paso 3 de 3: Elige tu juego</h3>
         <button type="button" onclick="startQuiz()">Trivia</button>
         <button type="button" onclick="startMemory()">Memorama</button>
       </div>
 
       <div id="logrosPanel" class="np-panel np-hidden">
-        <button type="button" class="btn-regresar" onclick="volverPasoJugador()">&larr; Regresar al inicio del juego</button>
+        <button type="button" class="btn-regresar" onclick="volverPasoJugador()">&larr; Regresar</button>
         <h3>&#127942; Tus logros</h3>
         <p id="t1">&#128274; Primeros puntos</p>
         <p id="t2">&#128274; 100 XP</p>
@@ -555,6 +541,7 @@ color:white;
 
     <div id="game" class="np-hidden">
       <div class="np-panel">
+        <button type="button" class="btn-regresar" onclick="goHome()">&larr; Regresar</button>
         <span class="np-stat">Nivel: <b id="gameLevel">-</b></span>
         <span class="np-stat">XP: <b id="gameXP">0</b></span>
         <span class="np-stat">Vidas: <b id="lives">3</b></span>
@@ -585,18 +572,21 @@ color:white;
     </div>
   </div>
 </section>
+
 <section id="examen" class="page">
+  <button type="button" class="btn-regresar" onclick="mostrar('inicio')">&larr; Regresar</button>
   <h2>Ex&aacute;menes</h2>
   <div class="card">
     <p>Selecciona la materia para comenzar tu examen.</p>
     <button type="button" onclick="iniciarExamen('Matem&aacute;ticas')">Examen de Matem&aacute;ticas</button>
-    <button type="button" onclick="iniciarExamen('Lengua y Comunicaci&oacute;n')">Examen de Lengua</button>
+    <button type="button" onclick="iniciarExamen('Lengua y Comunicaci&oacute;n')">Examen de Lengua y Comunicaci&oacute;n</button>
     <div id="zonaExamen"></div>
     <div id="zonaCertificado"></div>
   </div>
 </section>
 
 <section id="records" class="page">
+  <button type="button" class="btn-regresar" onclick="mostrar('inicio')">&larr; Regresar</button>
   <h2>&#127942; R&eacute;cords de todos los usuarios</h2>
   <div class="card">
     <p>Consulta los puntajes y r&eacute;cords registrados de todos los usuarios en EduNexus y juegos.</p>
@@ -605,6 +595,7 @@ color:white;
 </section>
 
 <section id="videos" class="page">
+  <button type="button" class="btn-regresar" onclick="mostrar('inicio')">&larr; Regresar</button>
   <h2>Videos educativos</h2>
   <div class="card">
     <form id="videoForm">
@@ -617,18 +608,22 @@ color:white;
 </section>
 
 <section id="seguimiento" class="page">
+  <button type="button" class="btn-regresar" onclick="mostrar('inicio')">&larr; Regresar</button>
   <h2>&#128202; Seguimiento de actividades</h2>
   <div class="card">
     <p>Aqu&iacute; puedes revisar las actividades que ya realizaste y las que todav&iacute;a tienes pendientes.</p>
     <div id="resumenSeguimiento"></div>
+    <div id="calificacionesAlumno"></div>
     <h3>Actividades realizadas</h3>
     <div id="actividadesRealizadas"></div>
     <h3>Actividades pendientes</h3>
     <div id="actividadesPendientes"></div>
+    <div id="panelDocenteSuperior"></div>
   </div>
 </section>
 
 <section id="apuntes" class="page">
+  <button type="button" class="btn-regresar" onclick="mostrar('inicio')">&larr; Regresar</button>
   <h2>Mis apuntes</h2>
   <div class="card">
     <form id="apunteForm">
@@ -644,6 +639,7 @@ color:white;
 </section>
 
 <section id="perfil" class="page">
+  <button type="button" class="btn-regresar" onclick="mostrar('inicio')">&larr; Regresar</button>
   <h2>Mi perfil</h2>
   <div class="card">
     <h2 id="perfilAvatar">&#128105;&#127995;&#8205;&#127891;</h2>
@@ -668,6 +664,7 @@ color:white;
 </section>
 
 <section id="despedida" class="page">
+  <button type="button" class="btn-regresar" onclick="volverAcceso()">&larr; Regresar</button>
   <div class="card" style="text-align:center">
     <h2>&iexcl;Gracias por aprender con EduNexus!</h2>
     <p>Aprender es avanzar.</p>
@@ -707,7 +704,7 @@ const bancoNexus = {
       {q:"¿Cuál palabra es un sustantivo?",a:["Correr","Mesa","Rápido","Ayer"],c:1},
       {q:"¿Cuál es un sinónimo de feliz?",a:["Triste","Enojado","Alegre","Cansado"],c:2},
       {q:"¿Qué signo se usa para hacer una pregunta?",a:["¡ !","¿ ?","( )","[ ]"],c:1},
-      {q:"¿Cuál palabra lleva tilde?",a:["Arbol","Casa","Mesa","Libro"],c:0},
+      {q:"¿Cuál palabra lleva tilde?",a:["Árbol","Casa","Mesa","Libro"],c:0},
       {q:"¿Qué es un verbo?",a:["Una acción","Un color","Un objeto","Un lugar"],c:0},
       {q:"¿Cuál es el antónimo de oscuro?",a:["Negro","Claro","Gris","Café"],c:1},
       {q:"¿Qué tipo de texto cuenta una historia?",a:["Narrativo","Informativo","Instructivo","Científico"],c:0},
@@ -741,47 +738,105 @@ const parejasNexus = {
 const temasPracticas = [
   {
     materia: "Mate",
+    semestre: "1.er Semestre",
+    modulo: "Módulo 1",
+    subtema: "Pensamiento Matemático I — Pensamiento aritmético",
     titulo: "Operaciones Básicas y Aritmética",
     explicacion: "Las operaciones básicas (suma, resta, multiplicación y división) son los cimientos de la matemática. Recuerda respetar la jerarquía de operaciones y las leyes de signos al operar con números enteros y decimales."
   },
   {
     materia: "Mate",
-    titulo: "Potencias y Raíces Cuadradas",
-    explicacion: "Una potencia indica cuántas veces se multiplica un número por sí mismo (ej. 3² = 3×3 = 9). La raíz cuadrada busca el número que multiplicado por sí mismo da el valor original (ej. √81 = 9 porque 9×9 = 81)."
-  },
-  {
-    materia: "Mate",
-    titulo: "Álgebra Elemental (Ecuaciones y Expresiones)",
+    semestre: "2.do Semestre",
+    modulo: "Módulo 2",
+    subtema: "Pensamiento Matemático II — Introducción al álgebra",
+    titulo: "Álgebra Elemental y Ecuaciones",
     explicacion: "El álgebra utiliza letras (variables como x) para representar valores desconocidos. Simplifica términos semejantes (ej. 2x + 3x = 5x) y despeja la incógnita realizando operaciones inversas en ambos lados de la igualdad."
   },
   {
     materia: "Mate",
-    titulo: "Geometría (Perímetro, Áreas y Ángulos)",
-    explicacion: "El perímetro es la suma de los lados de una figura, mientras que el área mide su superficie interna. Los ángulos rectos miden exactamente 90 grados y los llanos 180 grados."
+    semestre: "3.er Semestre",
+    modulo: "Módulo 3",
+    subtema: "Pensamiento Matemático III — Pensamiento algebraico e introducción a geometría plana",
+    titulo: "Geometría Plana y Ángulos",
+    explicacion: "El perímetro es la suma de los lados de una figura, mientras que el área mide su superficie interna. Los ángulos rectos miden exactamente 90 grados, los complementarios suman 90° y los suplementarios 180°."
+  },
+  {
+    materia: "Mate",
+    semestre: "4.to Semestre",
+    modulo: "Módulo 4",
+    subtema: "Pensamiento Matemático IV — Trigonometría y geometría analítica",
+    titulo: "Trigonometría y Geometría Analítica",
+    explicacion: "Relaciona ángulos y lados en triángulos rectángulos mediante seno, coseno y tangente, y ubica puntos, rectas y figuras en el plano cartesiano."
+  },
+  {
+    materia: "Mate",
+    semestre: "5.to Semestre",
+    modulo: "Módulo 5",
+    subtema: "Pensamiento Matemático V — Cálculo diferencial",
+    titulo: "Cálculo Diferencial y Variación",
+    explicacion: "Analiza la razón de cambio instantánea de una función mediante límites y derivadas para resolver problemas de variación y optimización."
+  },
+  {
+    materia: "Mate",
+    semestre: "6.to Semestre",
+    modulo: "Módulo 6",
+    subtema: "Pensamiento Matemático VI — Pensamiento estadístico y probabilístico",
+    titulo: "Estadística y Probabilidad",
+    explicacion: "Organiza e interpreta datos mediante medidas de tendencia central y dispersión, y calcula la probabilidad de ocurrencia de eventos."
   },
   {
     materia: "Lengua",
-    titulo: "Sustantivos, Verbos y Adjetivos",
-    explicacion: "El sustantivo nombra a personas, animales u objetos (mesa, perro). El verbo indica la acción (correr, estudiar) y el adjetivo describe las características o cualidades del sustantivo (hermoso, rápido)."
+    semestre: "1.er Semestre",
+    modulo: "Módulo 1",
+    subtema: "Lengua y Comunicación I — Leer y escribir para pensarnos",
+    titulo: "Lectura, Escritura, Sustantivos y Verbos",
+    explicacion: "El sustantivo nombra a personas, animales u objetos (mesa, perro). El verbo indica la acción (correr, estudiar) y el adjetivo describe las características o cualidades del sustantivo."
   },
   {
     materia: "Lengua",
-    titulo: "Sinónimos y Antónimos",
-    explicacion: "Los sinónimos son palabras que tienen significados similares (ej. feliz y alegre). Los antónimos expresan significados opuestos o contrarios (ej. rápido y lento, oscuro y claro)."
-  },
-  {
-    materia: "Lengua",
-    titulo: "Ortografía, Acentos y Signos de Puntuación",
+    semestre: "2.do Semestre",
+    modulo: "Módulo 2",
+    subtema: "Lengua y Comunicación II — Libertad para imaginar, poder para comunicar",
+    titulo: "Ortografía, Puntuación y Expresión Creativa",
     explicacion: "Utiliza tildes en las palabras agudas, graves o esdrújulas según corresponda. Emplea los signos de interrogación (¿ ?) al formular preguntas y la coma (,) para separar elementos dentro de una lista."
   },
   {
     materia: "Lengua",
-    titulo: "Tipos de Textos y Comprensión Lectora",
+    semestre: "3.er Semestre",
+    modulo: "Módulo 3",
+    subtema: "Lengua y Comunicación III — Descubrir culturas, apropiarse de las palabras",
+    titulo: "Diversidad Cultural, Textos y Argumentación",
     explicacion: "Los textos narrativos cuentan historias ficticias o reales, los informativos transmiten datos objetivos y los argumentativos defienden una postura o tesis central utilizando argumentos válidos."
   }
 ];
 </script>
 <script>
+function abrirModulo(materia, semestre, modulo){
+  const detalle = document.getElementById("detalleModulo");
+  if(!detalle) return;
+  const tema = temasPracticas.find(
+    t => t.materia === materia && (t.semestre === semestre || t.modulo === modulo)
+  );
+  if(!tema){
+    detalle.innerHTML = `<p>No se encontró el tema de este módulo.</p>`;
+    detalle.classList.remove("hidden");
+    return;
+  }
+  const clave = tema.materia + "|" + tema.titulo;
+  detalle.innerHTML = `
+    <span style="font-size:12px; color:var(--celeste); font-weight:bold; text-transform:uppercase;">
+      ${tema.materia === "Mate" ? "Matemáticas" : "Lengua y Comunicación"} — ${escapar(tema.semestre)} — ${escapar(tema.modulo)}
+    </span>
+    <p style="margin:6px 0 0 0; font-size:13px; color:var(--blanco);"><strong>Subtema:</strong> ${escapar(tema.subtema)}</p>
+    <h3 style="margin:8px 0 10px 0;">${escapar(tema.titulo)}</h3>
+    <p style="margin:0 0 14px 0; color:var(--gris); line-height:1.5;">${escapar(tema.explicacion)}</p>
+    <button type="button" onclick="mostrar('practicas');filtrarPractica('${tema.materia}')">Ir a práctica de este tema</button>
+    <button type="button" onclick="document.getElementById('detalleModulo').classList.add('hidden')">Cerrar</button>
+  `;
+  detalle.classList.remove("hidden");
+  detalle.scrollIntoView({ behavior: "smooth", block: "nearest" });
+}
+
 function cargarPracticas(filtro = "todas"){
   const contenedor = document.getElementById("contenedorPracticas");
   if(!contenedor) return;
@@ -799,8 +854,9 @@ function cargarPracticas(filtro = "todas"){
     return `
       <div class="card" style="background:var(--panel2); border-left:4px solid var(--celeste);">
         <span style="font-size:12px; color:var(--celeste); font-weight:bold; text-transform:uppercase;">
-          ${t.materia === 'Mate' ? 'Matemáticas' : 'Lengua y Comunicación'}
+          ${t.materia === 'Mate' ? 'Matemáticas' : 'Lengua y Comunicación'} — ${escapar(t.semestre || '')} — ${escapar(t.modulo || '')}
         </span>
+        <p style="margin:4px 0 0 0; font-size:13px; color:var(--blanco);"><strong>Subtema:</strong> ${escapar(t.subtema || '')}</p>
         <h3 style="margin:5px 0 10px 0;">${escapar(t.titulo)}</h3>
         <p style="margin:0; color:var(--gris); line-height:1.5;">${escapar(t.explicacion)}</p>
         <p>${realizada ? "Actividad realizada" : "Actividad pendiente"}</p>
@@ -990,7 +1046,8 @@ function loadQuestion(){
   clearInterval(timer);
   timer=setInterval(updateTimer,1000);
 }
-
+</script>
+<script>
 function updateTimer(){
   seconds--;
   document.getElementById("timerBar").style.width=(seconds/20*100)+"%";
@@ -1120,25 +1177,62 @@ function resetProgress(){
 document.getElementById("playerName").addEventListener("input",function(){
   document.getElementById("homeName").textContent=this.value||"Jugador";
 });
-</script>
-<script>
+
 let usuario=null;
 let examen=[],posicionExamen=0,buenasExamen=0;
 let materiaExamen="";
 let avatarRegistro="👩🏻‍🎓";
 let fotoRegistroData="";
+const CLAVE_SEGUIMIENTO_SUPERIOR="NEXUS2026";
+let seguimientoSuperiorDesbloqueado=false;
+
+function esUsuarioSuperior(perfil){
+  if(seguimientoSuperiorDesbloqueado)return true;
+  const u=perfil||usuario;
+  if(!u)return false;
+  const rol=String(u.rol||u.tipo||u.perfil||"").toLowerCase();
+  const nom=String(u.usuario||"").toLowerCase();
+  return Boolean(u.esDocente||u.esSuperior||u.docente) ||
+    ["docente","maestro","profesor","admin","administrador","superior","coordinador"].some(r=>rol.includes(r)) ||
+    nom.startsWith("docente") || nom.startsWith("maestro") || nom.startsWith("prof_") || nom==="admin";
+}
+
+function desbloquearSeguimientoSuperior(){
+  const input=document.getElementById("claveSuperiorInput");
+  const msg=document.getElementById("claveSuperiorMensaje");
+  const claveIngresada=(input?input.value:"").trim();
+  if(claveIngresada===CLAVE_SEGUIMIENTO_SUPERIOR){
+    seguimientoSuperiorDesbloqueado=true;
+    if(msg){
+      msg.textContent="Clave correcta. Seguimiento superior desbloqueado.";
+      msg.className="mensaje good";
+    }
+    renderSeguimiento();
+  }else{
+    seguimientoSuperiorDesbloqueado=false;
+    if(msg){
+      msg.textContent="Clave incorrecta. Solo el usuario autorizado con la clave puede entrar.";
+      msg.className="mensaje bad";
+    }
+  }
+}
+
+function bloquearSeguimientoSuperior(){
+  seguimientoSuperiorDesbloqueado=false;
+  renderSeguimiento();
+}
 
 function datos(){
   if(!usuario)return {};
   try{
     return JSON.parse(localStorage.getItem("datos_"+usuario.usuario))||{
       puntos:0,aciertos:0,actividades:0,apuntes:[],historial:[],
-      practicasCompletadas:[],nexusXP:0,nombreVisible:"",fotoPerfil:""
+      practicasCompletadas:[],nexusXP:0,nombreVisible:"",fotoPerfil:"",calificaciones:[]
     };
   }catch(e){
     return {
       puntos:0,aciertos:0,actividades:0,apuntes:[],historial:[],
-      practicasCompletadas:[],nexusXP:0,nombreVisible:"",fotoPerfil:""
+      practicasCompletadas:[],nexusXP:0,nombreVisible:"",fotoPerfil:"",calificaciones:[]
     };
   }
 }
@@ -1147,6 +1241,7 @@ function guardarDatos(d){
   if(usuario){
     localStorage.setItem("datos_"+usuario.usuario,JSON.stringify(d));
     actualizarRegistroGlobal(d);
+    if(typeof renderSeguimiento==="function")renderSeguimiento();
   }
 }
 
@@ -1164,12 +1259,16 @@ function actualizarRegistroGlobal(d){
   try{
     let todosLosRecords=JSON.parse(localStorage.getItem("edunexus_todos_records")||"{}");
     const nombreActual=d.nombreVisible||usuario.nombre||usuario.usuario;
+    const previo=todosLosRecords[usuario.usuario]||{};
     todosLosRecords[usuario.usuario]={
       usuario:usuario.usuario,
       nombre:nombreActual,
       puntos:d.puntos||0,
       aciertos:d.aciertos||0,
-      nexusXP:d.nexusXP||0
+      nexusXP:d.nexusXP||0,
+      actividades:d.actividades||0,
+      historial:d.historial||[],
+      calificaciones:d.calificaciones||previo.calificaciones||[]
     };
     localStorage.setItem("edunexus_todos_records",JSON.stringify(todosLosRecords));
   }catch(e){
@@ -1288,7 +1387,7 @@ function entrarConPerfil(perfil,fotoExtra=""){
   if(!localStorage.getItem("datos_"+usuario.usuario)){
     d={
       puntos:0,aciertos:0,actividades:0,apuntes:[],historial:[],
-      practicasCompletadas:[],nexusXP:0,nombreVisible:"",fotoPerfil:fotoExtra||""
+      practicasCompletadas:[],nexusXP:0,nombreVisible:"",fotoPerfil:fotoExtra||"",calificaciones:[]
     };
   }else if(fotoExtra){
     d.fotoPerfil=fotoExtra;
@@ -1372,6 +1471,7 @@ document.getElementById("loginForm").addEventListener("submit",async function(e)
 });
 
 async function salir(){
+  seguimientoSuperiorDesbloqueado=false;
   mostrar("despedida");
   document.getElementById("menu").classList.add("hidden");
   try{
@@ -1393,6 +1493,7 @@ function actualizar(){
   d.apuntes=d.apuntes||[];
   d.historial=d.historial||[];
   d.practicasCompletadas=d.practicasCompletadas||[];
+  d.calificaciones=d.calificaciones||[];
   const nombre=d.nombreVisible||usuario.nombre||usuario.usuario;
 
   document.getElementById("bienvenida").textContent="¡Bienvenido, "+nombre+"!";
@@ -1439,7 +1540,8 @@ document.getElementById("formularioPerfil").addEventListener("submit",function(e
   actualizar();
   document.getElementById("mensajePerfil").textContent="Nombre actualizado correctamente.";
 });
-
+</script>
+<script>
 const banco={
   "Matemáticas":[
     {p:"¿Cuánto es 5 × 6?",o:["25","30","35","40"],r:1},
@@ -1583,8 +1685,7 @@ function imprimirCertificado(){
   ventana.document.close();
   ventana.print();
 }
-</script>
-<script>
+
 async function cargarRecords(){
   const lista=document.getElementById("listaRecords");
   lista.textContent="Cargando récords de todos los usuarios...";
@@ -1684,17 +1785,73 @@ document.getElementById("videoForm").addEventListener("submit",function(e){
   buscarVideo(document.getElementById("temaVideo").value.trim());
 });
 
+function subirCalificacionDocente(e){
+  e.preventDefault();
+  if(!esUsuarioSuperior()){
+    alert("Solo un usuario superior con clave puede subir calificaciones.");
+    return;
+  }
+  const alumnoUsuario=document.getElementById("docenteAlumno").value.trim();
+  const materiaCalif=document.getElementById("docenteMateria").value;
+  const moduloCalif=document.getElementById("docenteModulo").value.trim();
+  const calificacion=Number(document.getElementById("docenteCalificacion").value);
+  const obs=document.getElementById("docenteObservacion").value.trim();
+  const msg=document.getElementById("docenteMensaje");
+
+  if(!alumnoUsuario || Number.isNaN(calificacion) || calificacion<0 || calificacion>100){
+    if(msg)msg.textContent="Ingresa un usuario válido y una calificación entre 0 y 100.";
+    return;
+  }
+
+  const registroCalif={
+    materia:materiaCalif,
+    modulo:moduloCalif||"General",
+    calificacion:calificacion,
+    observacion:obs||"Calificación asignada por docente",
+    docente:usuario.nombre||usuario.usuario,
+    fecha:new Date().toLocaleString("es-MX")
+  };
+
+  const claveAlumno="datos_"+alumnoUsuario;
+  let datosAlumno={};
+  try{
+    datosAlumno=JSON.parse(localStorage.getItem(claveAlumno)||"{}");
+  }catch(err){
+    datosAlumno={};
+  }
+  datosAlumno.calificaciones=datosAlumno.calificaciones||[];
+  datosAlumno.calificaciones.unshift(registroCalif);
+  localStorage.setItem(claveAlumno,JSON.stringify(datosAlumno));
+
+  try{
+    const todos=JSON.parse(localStorage.getItem("edunexus_todos_records")||"{}");
+    const actual=todos[alumnoUsuario]||{usuario:alumnoUsuario,nombre:alumnoUsuario,puntos:0,aciertos:0,nexusXP:0,actividades:0,historial:[]};
+    actual.calificaciones=actual.calificaciones||[];
+    actual.calificaciones.unshift(registroCalif);
+    todos[alumnoUsuario]=actual;
+    localStorage.setItem("edunexus_todos_records",JSON.stringify(todos));
+  }catch(err){
+    console.error("Error guardando calificación en registro global",err);
+  }
+
+  if(msg)msg.textContent=`Calificación de ${calificacion} subida para @${alumnoUsuario}.`;
+  renderSeguimiento();
+}
 function renderSeguimiento(){
   const resumen=document.getElementById("resumenSeguimiento");
+  const califDiv=document.getElementById("calificacionesAlumno");
   const realizadas=document.getElementById("actividadesRealizadas");
   const pendientes=document.getElementById("actividadesPendientes");
+  const panelDocente=document.getElementById("panelDocenteSuperior");
   if(!usuario)return;
 
   const d=datos();
   const practicas=d.practicasCompletadas||[];
   const historial=d.historial||[];
+  const calificaciones=d.calificaciones||[];
   const totalPracticas=temasPracticas.length;
   const pendientesPracticas=Math.max(0,totalPracticas-practicas.length);
+  const superior=esUsuarioSuperior();
 
   if(resumen){
     resumen.innerHTML=`
@@ -1704,6 +1861,19 @@ function renderSeguimiento(){
         <div class="stat">Prácticas pendientes<strong>${pendientesPracticas}</strong></div>
       </div>
     `;
+  }
+
+  if(califDiv){
+    califDiv.innerHTML=calificaciones.length
+      ? `
+        <div class="card" style="background:var(--panel2);border-left:4px solid #2ecc71;">
+          <h4>Calificaciones registradas</h4>
+          ${calificaciones.map(c=>`
+            <p>• <strong>${escapar(c.materia)}</strong> (${escapar(c.modulo)}): <b>${escapar(c.calificacion)}</b> — ${escapar(c.observacion)} <span style="color:var(--gris);font-size:12px;">(${escapar(c.fecha)})</span></p>
+          `).join("")}
+        </div>
+      `
+      : "";
   }
 
   if(realizadas){
@@ -1725,11 +1895,72 @@ function renderSeguimiento(){
     pendientes.innerHTML=listaPendientes.length
       ? listaPendientes.map(t=>`
           <div class="card" style="border-left:4px solid #9d4edd;">
-            <b>${t.materia==="Mate"?"Matemáticas":"Lengua y Comunicación"}: ${escapar(t.titulo)}</b>
-            <p style="color:var(--gris);margin-bottom:0;">Pendiente en Prácticas</p>
+            <b>${t.materia==="Mate"?"Matemáticas":"Lengua y Comunicación"} — ${escapar(t.semestre||"")} — ${escapar(t.modulo||"")}: ${escapar(t.titulo)}</b>
+            <p style="color:var(--gris);margin-bottom:0;">Subtema: ${escapar(t.subtema||"")} • Pendiente en Prácticas</p>
           </div>
         `).join("")
       : "<p>¡Completaste todas las prácticas disponibles!</p>";
+  }
+
+  if(panelDocente){
+    if(!superior){
+      panelDocente.innerHTML=`
+        <div class="card" style="background:var(--panel2);border:1.5px solid var(--celeste);margin-top:16px;">
+          <h3>&#128274; Acceso a Seguimiento Superior</h3>
+          <p style="color:var(--gris);font-size:13px;">
+            Esta sección permite consultar el seguimiento de todos los usuarios. Ingresa la clave de autorización para desbloquearla:
+          </p>
+          <input id="claveSuperiorInput" type="password" placeholder="Ingresa la clave de seguimiento superior">
+          <button type="button" onclick="desbloquearSeguimientoSuperior()">Entrar a seguimiento superior</button>
+          <p id="claveSuperiorMensaje"></p>
+        </div>
+      `;
+    }else{
+      const todosRecords=JSON.parse(localStorage.getItem("edunexus_todos_records")||"{}");
+      const listaUsuarios=Object.values(todosRecords);
+      const informeHtml=listaUsuarios.length
+        ? listaUsuarios.map(u=>`
+            <div style="border-bottom:1px solid var(--borde);padding:10px 0;">
+              <p style="margin:0;">• <strong>${escapar(u.nombre||u.usuario)}</strong> (@${escapar(u.usuario)}): Actividades: <b>${u.actividades||0}</b> | Puntos: <b>${u.puntos||0}</b> | Aciertos: <b>${u.aciertos||0}</b> | XP: <b>${u.nexusXP||0} XP</b></p>
+              ${(u.historial && u.historial.length)
+                ? `<p style="margin:4px 0 0 14px;font-size:12.5px;color:var(--gris);">Última actividad: ${escapar(u.historial[0].tipo)} — ${escapar(u.historial[0].detalle)} (${escapar(u.historial[0].fecha)})</p>`
+                : ""}
+              ${(u.calificaciones && u.calificaciones.length)
+                ? `<p style="margin:4px 0 0 14px;font-size:13px;color:var(--celeste);">Calificaciones: ${u.calificaciones.map(c=>`${escapar(c.materia)} (${escapar(c.modulo)}): <b>${escapar(c.calificacion)}</b>`).join(" | ")}</p>`
+                : ""}
+            </div>
+          `).join("")
+        : "<p>No hay informes de otros usuarios registrados todavía.</p>";
+
+      panelDocente.innerHTML=`
+        <div class="card" style="background:var(--panel2);border:1.5px solid var(--celeste);margin-top:16px;">
+          <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;">
+            <h3 style="margin:0;">Panel Docente / Seguimiento Superior</h3>
+            <button type="button" onclick="bloquearSeguimientoSuperior()" style="padding:6px 12px;font-size:12px;">Bloquear panel</button>
+          </div>
+          <h4>Subir calificación a usuario</h4>
+          <form onsubmit="subirCalificacionDocente(event)">
+            <label>Usuario del alumno</label>
+            <input id="docenteAlumno" placeholder="Ej. alumno1" required>
+            <label>Materia</label>
+            <select id="docenteMateria">
+              <option value="Matemáticas">Matemáticas</option>
+              <option value="Lengua y Comunicación">Lengua y Comunicación</option>
+            </select>
+            <label>Módulo / Semestre</label>
+            <input id="docenteModulo" placeholder="Ej. Módulo 1 — 1.er Semestre">
+            <label>Calificación (0 a 100)</label>
+            <input id="docenteCalificacion" type="number" min="0" max="100" step="0.1" required>
+            <label>Observación</label>
+            <input id="docenteObservacion" placeholder="Ej. Prácticas y examen entregados">
+            <button type="submit">Guardar calificación</button>
+          </form>
+          <p id="docenteMensaje" style="color:var(--celeste);margin-top:8px;"></p>
+          <h4>Informe de seguimiento de todos los usuarios</h4>
+          ${informeHtml}
+        </div>
+      `;
+    }
   }
 }
 
